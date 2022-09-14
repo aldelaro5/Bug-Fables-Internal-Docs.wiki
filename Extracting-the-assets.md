@@ -41,7 +41,7 @@ Let's go through each options:
 - Shader Export Format: This one can be left to `Dummy Shader` for now. There has been limited research on how the shaders of Bug Fables work and as such, this setting doesn't matter too much for now. The dummy shaders are enough to have them compiled in the Unity editor while `Decompile` patially works. You may use `Disassembly` if you wish to reverse engineer them.
 - Image Export Format: This is only a convenience option, but the default `png` choice is fine.
 - Sprite Exports Format: Leave this to `yaml`. This setting is a little weirdly named because it refers to the actual sprite's object, but not the images used to render it.
-- Bundled Assets Export Mode: Leave this to `Group By Bundle Name`. It's not clear what this setting does, but the default gives the cleanest export.
+- Bundled Assets Export Mode: Leave this to `Group By Bundle Name`. This just changes how files can be named, but the defualt option gives the cleanest results.
 - Terrain Export Format: Leave this to `yaml`. Bug Fables does not use terrains assets so this setting does not matter.
 - TextAsset Export Format: **Always change this one to `Plain Text`**. This is because while `Parse` is supposed to detect if a TextAssets is actual text or binary data, it fails to do so here and all TextAssets from Bug Fables are text files so it's fine to force it here. It will correctly put the .txt extension on each files.
 - Script Export Format: Leave this to `Decompiled`. The other options are either not implemented or not very useful (the dll export options aren't useful because the code decompiles well enough with ILSpy that it's possible to make it compile with Unity's toolset without too much effort).
