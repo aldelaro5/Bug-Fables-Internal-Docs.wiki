@@ -55,7 +55,7 @@ That being said, there are a couple of settings that can be of interests:
 The rest should be left at default. Click OK once you are done.
 
 #### Decompiling
-Click the open file icon or use the File -> Open... menu. Select your `Assembly-CSharp.dll` file that you located earlier and from there, you should see it appearing on the assembly list located to your right. To make sure it is detecting the file properly, you should see one element being named `MainManager` if you expand the assembly using the + button on the left.
+Click the open file icon or use the File -> Open... menu. Select your `Assembly-CSharp.dll` file that you located earlier and from there, you should see it appearing on the assembly list located to your right. To make sure it is detecting the file properly, you should see one element being named `MainManager`. To locate it, expend the DLL assembly by clicking the + button on the left and expend the `-` entry underneath it.
 
 This allows you to preview the code on the right, but there are better tools to analyse and read the code once it is exported as a csproj project. To do so, right click on `Assembly-CSharp` on the left and choose Save Code... From there, select a folder (preferably an empty one) to export the file and click OK.
 
