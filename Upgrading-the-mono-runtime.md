@@ -53,6 +53,11 @@ Luckilly for us, the breaking changes between Doorstop 3 and 4 are not too bad a
 After installing BepInEx, you will need to change `doorstop_config.ini` to have a line under the  `[UnityMono]` bloock that  says: `dll_search_path_override=Bug Fables_Data/Managed/MonoBleedingEdgeLibs`. This will cause Doorstop to redirect the core libs to be in our new folder instead of using the original one. 
 > Please note that if you wish to revert to the older runtime, you need to BOTH change `boot.config` like mentioned above AND comment the line in your Doorstop config by adding a `#` to front of it.
 
+## Additional steps for Wine/Proton
+If you are on Linux, Doorstop won't work immediately because you need to apply a dll override setting in the winecfg of the wine prefix you are using. If you plan to run the game through Steam only using proton, simply follow the exact instructions provided in [BepInEx's documentation](https://docs.bepinex.dev/articles/advanced/proton_wine.html).
+
+If you are using wine by itself however, this is simpler. Simply run `winecfg` on the prefix you use (if it's the default one, the command alone is fine) and go to the libraries tab. Type `winhttp` in the field and click add. You should now see `winhttp (native, builtin)` at the end of the list.
+
 ## Once everything is done
 You can now try to launch the game normally. If you have performed everything correctly, the game should launch with no noticeable changes. If it just hangs without anything happening or if the crash handler launches, verify that you have copied the correct files and changed your `boot.config` as well as your `doorstop_condig.ini` correctly then try again.
 
