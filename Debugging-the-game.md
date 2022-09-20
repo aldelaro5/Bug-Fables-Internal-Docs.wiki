@@ -81,15 +81,23 @@ I mentioned earlier that we need to be able to recompile `Assembly-CSharp.dll` w
 Once you are done, you should have a `.csproj` file as well as all the sources ready to be compiled. From there, you can open the csproj using the IDE of your choice, but either Visual Studio or JetBrains Rider is recommended. Visual Studio Code may also work, but is untested. Either way, recompiling works the same way no matter the tool you use.
 
 ## Recompiling the code
-While ILSpy produces code that's very close to be compilable, there's one issue in particular that prevents it from being compilable from the start. It is likely a bug since it's a bout a feature that shouldn't be available in C# 4 which is what Unity supported officialy in the version of Mono the game used. Specifically, you will get errors like:
+While ILSpy produces code that's very close to be compilable, there's one issue in particular that prevents it from being compilable from the start. It is likely a bug since it's about a feature that shouldn't be available in C# 4 which is what Unity supported officially in the version of Mono the game used. Specifically, you will get errors like:
 
 ```[CS8025] Feature 'byref locals and returns' is not available in C# 4. Please use language version 7.0 or greater.```
 
 With codes that looks like
 ```cs
-ref Vector3 vector1 = ref vector2[0];
+ref Vector3 reference = ref anArray[0];
+Vector3 vector = reference;
+Vector3? startpos3 = anObject.something;
+reference = vector + startpos3.Value;
 ```
-Simply removing the ref keywords here fixes the error. It's a strange issue with ILSpy that sounds like a bug with the decompiler.
+The problem is for complex reasons, ILSpy is not able to inline this `reference` part and is therefore not able to prevent this C# feature to be used when it shouldn't be since this code is C# 4. Since we know more than ILSpy, we can fix this manually by inlining `reference` which implies `vector` needs to be inlined and you keep inlining until you get this:
+```cs
+anArray[0] += anObject.something.Value;
+```
+
+This line is equivalent to the previous 4. This error can be fixed in a similar ways for every occurrences. As to why this happens, it seems to be a specific compiler optimization making the IL trip up ILSpy's inline detection.
 
 That is all that you need to recompile! Once you have done so, you should have a compiled dll and its corresponding pdb file. Move both of these files to the place the original `Assembly-CSharp.dll` is located overwritting it in the process. The pdb MUST be next to the dll for the debugging to work and this must be done everytime you recompile the dll.
 
