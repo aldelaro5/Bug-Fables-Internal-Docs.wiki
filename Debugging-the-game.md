@@ -2,7 +2,7 @@ This page is going to explain everything there is to know about debugging the co
 
 Static analysis does allow you to understand a lot, but often times, that's not enough. What if you need to see the game and code in action to understand its nuances? That's where dynamic analysis is more appropriate where the game is ran and you inspect what it does in details as it does so. That's essentially what debugging is.
 
-It will take some manipulations to make this work. The result however is seamless debugging with Visual Studio or Jetbrains Rider which gives you a ton of insights on the game. This is especially important for very complex modules like `BattleControl`.
+It will take some manipulations to make this work. The result however is seamless debugging with Visual Studio or JetBrains Rider which gives you a ton of insights on the game. This is especially important for very complex modules like `BattleControl`.
 
 There are 2 main options to setup debugging: DnSpyEx and recompiling the sources with a transformed build. Let's describe what each options entails before detailing the steps to do to set this up.
 
