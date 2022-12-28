@@ -22,7 +22,7 @@ It should be noted here that a popular tool called [DnSpy](https://github.com/dn
 ## About AssetRipper
 As it turns out, the best tool for extracting the assets of the game, [AssetRipper](https://github.com/AssetRipper/AssetRipper), does offer ILSpy integration and it will export the scripts using a very recent version of ILSpy. That being said, there was an issue prior to preview 0.3.0.1 that resulted in improper lambdas and Coroutines decompililation which resulted in much worse code than using ILSpy standalone. **Make sure you use AssetRipper preview 0.3.0.1 or later if you intend to use it**. If you have a recent enough version though, this is the quickest way to get started because it also extracts the whole game as an added bonus which is detailed [here](https://github.com/aldelaro5/Bug-Fables-Internal-Docs/wiki/Extracting-the-assets).
 
-Alos note that AssetRipper's purpose is to recover a Unity project as close as possible which means it will not generate a csproj file. This is only a mild inconvenience, but it means you will need to create the csproj yourself using any IDE and add the files later. It should be a "Class Library" using C# version 4.
+Alos note that AssetRipper's purpose is to recover a Unity project as close as possible which means it will not generate a csproj file. This is only a mild inconvenience, but it means you will need to create the csproj yourself using any IDE and add the files later. It should be a "Class Library" using C# version 4. Make sure the project name is `Assembly-CSharp`.
 
 If you still want to decompile the game without extracting it, keep reading this page.
 
