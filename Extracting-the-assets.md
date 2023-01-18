@@ -3,7 +3,7 @@ This game being in Unity, it is compiled in a well defined way that has been rev
 ## Why use AssetRipper for Bug Fables extraction?
 The simplest reason why [AssetRipper](https://github.com/AssetRipper/AssetRipper) is the best for Unity game extractions is because it is the most recent and still well maintained tool with the goal of getting as close as possible to recovering a Unity project. While it might not be enough to fully recompile the game, that isn't the main purpose we are looking for when extracting the data from the game. What matters the most is the accuracy and getting as much metadata as possible which is exactly what AssetRipper aims to do. Additionally, it is the only tool that works across platforms.
 
-There aren't any other tools that can do this just as well. The only one that comes close is [uTinyRipper](https://github.com/mafaca/UtinyRipper), but not only is that project no longer maintained, it turns out that AssetRipper is a fork of it. This means it implements a codebase that started from uTinyRipper, but with several improvements and way more features. In the end, it has shown to offer better extraction for Bug Fables than uTinyRipper as well as doing it faster and with more conveniences (mainly, AssetRipper allows all text assets to be exported as .txt files which wasn't possible with uTinyRipper).
+There aren't any other tools that can do this just as well. The only one that comes close is [uTinyRipper](https://github.com/mafaca/UtinyRipper), but not only is that project no longer maintained, it turns out that AssetRipper was started as a fork of it. This means it implements a codebase that started from uTinyRipper, but with several improvements and way more features. In the end, it has shown to offer better extraction for Bug Fables than uTinyRipper as well as doing it faster and with more conveniences (mainly, AssetRipper allows all text assets to be exported as .txt files which wasn't possible with uTinyRipper).
 
 While there are specific reasons why another tool should be used instead of AssetRipper, they only cover very specific use cases. For completeness, here's a brief overview of the usefulness of the other tools available.
 
@@ -23,7 +23,7 @@ Bottom line: if you happen to be on Windows (proton has issues working with it),
 devx unpacker is a tool that tries to do a similar job than AssetRipper, but pretty much everything about it is worse. Notably, it costs a huge license fee and has received many criticism for being basically a malware as well as in general doing a much worse job. This is a tool that should not be used under any circumstances.
 
 --------------------------
-With that being said, everything not mentioned above will be covered by AssetRipper. The only thing that AssetRipper doesn't cover as well as specialized tools is code decompilation, but it's possible to use a standalone version of ILSpy's decompiler which doesn't have as much issues than the AssetRipper's usage of it and it offers more options. Read [this](https://github.com/aldelaro5/Bug-Fables-Internal-Docs/wiki/Decompiling-the-code) for more details.
+With that being said, everything not mentioned above will be covered by AssetRipper. It even handles code decompilation very well and it is the recommended method to decompile the game.
 
 Let's get to extracting!
 
