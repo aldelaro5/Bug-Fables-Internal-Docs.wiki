@@ -63,17 +63,60 @@ There is a special quirk with Doorstop debugging under wine: the mono debugging 
 
 To workaround this issue, I took the code of the mono that came from Unity 2018.4.12f1 and applied a patch to translate all modules's filepaths to UNIX compatible ones. It by default only does it if it starts with `Z:`, but you should only be using this mono version if you are planning to debug the game as it runs under Wine/Proton.
 
-You can find the binaries (and consult the changes if you'd like) here: https://github.com/aldelaro5/mono/releases/tag/2018.4.12f1-mbe-winepath-fix . Use the bitness corresponding to your version (usually 64 bit). To patch it, replace the file MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll with the one in the zip. You may rename the old one before replacing it in case you want to revert to the vanilla one. This is ONLY necessary for debugging: mods shouldn't need it to function.
+You can find the binaries (and consult the changes if you'd like) here: https://github.com/aldelaro5/mono/releases/tag/2018.4.12f1-mbe-winepath-fix Use the bitness corresponding to your version (usually 64 bit). To patch it, replace the file `MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll` with the one in the zip. You may rename the old one before replacing it in case you want to revert to the vanilla one. This is ONLY necessary for debugging: mods shouldn't need it to function.
 
-This should all the debugger to see all modules and to invoke them for evaluation.
-<!---
+This should be all that's needed for the debugger to see all modules and to invoke them for evaluation.
+
 ## Additional step for debugging using Jetbrains Rider
 Rider's debugger has a quirk that in order for its evaluator to fully function (such as reading fields without using the evaluator dialogue or use LINQ methods), it needs to invoke methods on UnityEngine.CoreModule.dll. This gets problematic when BepInEx is installed because by default, its entrypoint is set to be in that dll and in order for the entrypoint to work, it needs to load the assembly in memory and patch it in memory. This results in the link between the assembly and the actual dll on disk to be broken: the mono debug server won't even return the dll's filepath when the client requests it, but rather the memory address at which it was loaded. Rider's debug evaluator really hates this and will no longer allow to evaluate much related to GameObjects or even basic core libs's methods.
 
-The solution for this problem is fortunately, very simple: BepInEx allows to change the assembly to use as the entrypoint. We could target UnityEngine.dll instead of UnityEngine.CoreModule.dll. Practically speaking, there shouldn't be any differences because the Application type (the default type BepInEx installs its hook on) is forwarded to UnityEngine.dll meaning it can still be resolved from there and will result in the same hook happening at the same moment, but the assembly will be different. Rider doesn't need UnityEngine.dll for its debugging needs so this frees up what is required: UnityEngine.CoreModule.dll.
+The solution for this problem is fortunately, very simple: BepInEx allows to change the assembly to use as the entrypoint. We could target another assembly instead of UnityEngine.CoreModule.dll. Practically speaking, this can introduce compatibility issues with BepInEx as a whole, but for just Bug Fables, a suitable entrypoint that's not in that assembly can work just as well with testing.
 
-In order to do this change, launch the game once with BepInEx installed which will create a file at `BepInEx/config` called `BepInEx.cfg`. Close the game and the file changing the following:)
-!-->
+A suitable entrypoint for this game is one located in the UnityEngine.VFXModule.dll using the .cctor of the type VFXManager. With testing, BepInEx's ChainLoader still worked and plugins could load, but this should only be done for debugging in case it impacts mods's compatibilities.
+
+In order to do this change, launch the game once with BepInEx installed which will create a file at `BepInEx/config` called `BepInEx.cfg`. Close the game and the file changing the following:
+
+```
+[Preloader.Entrypoint]
+
+## The local filename of the assembly to target.
+# Setting type: String
+# Default value: UnityEngine.CoreModule.dll
+Assembly = UnityEngine.CoreModule.dll
+
+## The name of the type in the entrypoint assembly to search for the entrypoint method.
+# Setting type: String
+# Default value: Application
+Type = Application
+
+## The name of the method in the specified entrypoint assembly and type to hook and load Chainloader from.
+# Setting type: String
+# Default value: .cctor
+Method = .cctor
+```
+to
+```
+[Preloader.Entrypoint]
+
+## The local filename of the assembly to target.
+# Setting type: String
+# Default value: UnityEngine.CoreModule.dll
+Assembly = UnityEngine.VFXModule.dll
+
+## The name of the type in the entrypoint assembly to search for the entrypoint method.
+# Setting type: String
+# Default value: Application
+Type = VFXManager
+
+## The name of the method in the specified entrypoint assembly and type to hook and load Chainloader from.
+# Setting type: String
+# Default value: .cctor
+Method = .cctor
+```
+and save the file. You may relaunch the game and plugins should still work on top of BepInEx as well as the Rider debugger's evaluator.
+
+> NOTE: If you happen to use Rider on Linux while the game runs via Wine/Proton, you ALSO need to do the steps mentioned above about Wine/Proton separately to this.
+
 ## Once everything is done
 You can now try to launch the game normally. If you have performed everything correctly, the game should launch with no noticeable changes. If it just hangs without anything happening or if the crash handler launches, verify that you have copied the correct files and changed your `boot.config` as well as your `doorstop_condig.ini` correctly then try again.
 
