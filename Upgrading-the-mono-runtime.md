@@ -1,8 +1,10 @@
+> NOTE: As for 2024-05-29, the mono runtime has been upgraded to the stable one. It is no longer necessary to upgrade the mono runtime since version 1.1.3 of the game (specifically after the hotfix that was applied on 2024-05-29). The following document is kept as is for historical and reference purposes only, but it is only relevant for older versions of the game (1.1.2 or older).
+
 Bug Fables ships with Unity 2018.4.12f1 which is a version that offered 2 Mono runtimes to games. One was labeled the "legacy" runtime which partially or fully matched the .net 2.0 profile. The other one was labeled the "stable" runtime which gave the choice of a .net 4.x profile or a .net standard 2 profile. More details available [here](https://docs.unity3d.com/2018.4/Documentation/Manual/dotnetProfileSupport.html). 
 
-The game uses the legacy one because it is how it was developed originally in Unity 5.5.4 which did not offered the newer runtime. The engine upgrade had to be done to support consoles, but due to the risk of breakage, Moonsprout decided to not upgrade the Mono runtime. This complicates research for a couple of reasons that will be explained followed by how to have the game use the newer runtime. 
+The game uses the legacy one because it is how it was developed originally in Unity 5.5.4 which did not offered the newer runtime. The engine upgrade had to be done to support consoles, but due to the risk of breakage, Moonsprout decided to not upgrade the Mono runtime. This complicates research for a couple of reasons that will be explained followed by how to have the game use the newer runtime.
 
-For reference, this is the settings in which Bug Fables was built (source: image directly sent by a Moonsprout Games developper in the [official discord server](https://ptb.discord.com/channels/401557298461540354/405859489359724544/710150030929035344): 
+For reference, this is the settings in which Bug Fables was built (source: image directly sent by a Moonsprout Games developper in the [official discord server](https://ptb.discord.com/channels/401557298461540354/405859489359724544/710150030929035344)): 
 
 ![Bug Fables scripting build settings](Screenshots/Bug%20Fables%20scripting%20settings.png)
 
